@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api xmlns="http://ws.apache.org/ns/synapse" name="UserListAPI" context="/users">
+    <resource methods="GET" uri-template="/list">
+        <inSequence>
+            <log category="INFO">
+                <message>Fetching user list</message>
+            </log>
+            <payloadFactory media-type="json">
+                <format>
+                    {
+                        "users": [
+                            {
+                                "id": 1,
+                                "name": "John Doe",
+                                "email": "john.doe@example.com",
+                                "role": "admin"
+                            },
+                            {
+                                "id": 2,
+                                "name": "Jane Smith",
+                                "email": "jane.smith@example.com",
+                                "role": "user"
+                            },
+                            {
+                                "id": 3,
+                                "name": "Mike Johnson",
+                                "email": "mike.johnson@example.com",
+                                "role": "user"
+                            }
+                        ],
+                        "total": 3,
+                        "status": "success"
+                    }
+                </format>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <log category="ERROR">
+                <message>Error occurred while fetching user list</message>
+            </log>
+            <payloadFactory media-type="json">
+                <format>
+                    {
+                        "error": "Internal server error",
+                        "status": "failed"
+                    }
+                </format>
+            </payloadFactory>
+            <respond/>
+        </faultSequence>
+    </resource>
+</api>
